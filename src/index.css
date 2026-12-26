@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-hand: "Caveat", cursive;
+}
+
+:root {
+  --paper-bg: #fdf1f4;
+  --paper-bg-alt: #fae5ec;
+  --paper-card: rgba(255, 250, 252, 0.86);
+  --paper-card-solid: #fffafc;
+  --paper-border: rgba(182, 72, 108, 0.2);
+  --paper-border-strong: rgba(182, 72, 108, 0.42);
+  --paper-shadow: rgba(186, 76, 112, 0.14);
+  --ink-primary: #2a1822;
+  --ink-secondary: #5c404e;
+  --ink-muted: #8a6878;
+  --accent-rose: #c73f68;
+  --accent-rose-soft: #f9d8e2;
+  --accent-coral: #e0615c;
+  --accent-mustard: #d49422;
+  --accent-navy: #24385c;
+  --accent-teal: #2a8585;
+  --dot-grid: rgba(188, 76, 114, 0.085);
+}
+
+.dark {
+  --paper-bg: #170f14;
+  --paper-bg-alt: #21151d;
+  --paper-card: rgba(37, 23, 33, 0.84);
+  --paper-card-solid: #251721;
+  --paper-border: rgba(244, 142, 174, 0.22);
+  --paper-border-strong: rgba(244, 142, 174, 0.46);
+  --paper-shadow: rgba(240, 110, 148, 0.18);
+  --ink-primary: #fbf0f4;
+  --ink-secondary: #d8bcc9;
+  --ink-muted: #a68696;
+  --accent-rose: #f47a9c;
+  --accent-rose-soft: rgba(244, 122, 156, 0.16);
+  --accent-coral: #ff8a80;
+  --accent-mustard: #f2be5c;
+  --accent-navy: #8faee0;
+  --accent-teal: #5dc9c4;
+  --dot-grid: rgba(244, 142, 174, 0.075);
+}
+
+html {
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  scroll-padding-top: 4.75rem;
+}
+
+/* Keep Fraunces headings refined, editorial, and crystal-clear (disable quirky WONK swashes) */
+.font-serif {
+  font-variation-settings: "SOFT" 35, "WONK" 0;
+}
+
+/* Tactile Pink Sketchbook Paper Canvas */
+.sketch-paper-bg {
+  position: relative;
+  background-color: var(--paper-bg);
+  background-image:
+    radial-gradient(ellipse 68% 48% at 12% 8%, rgba(244, 172, 198, 0.34), transparent 64%),
+    radial-gradient(ellipse 56% 42% at 88% 18%, rgba(252, 206, 188, 0.28), transparent 62%),
+    radial-gradient(ellipse 64% 52% at 78% 62%, rgba(242, 166, 194, 0.25), transparent 66%),
+    radial-gradient(ellipse 58% 46% at 18% 86%, rgba(248, 184, 206, 0.26), transparent 65%),
+    radial-gradient(var(--dot-grid) 1.25px, transparent 1.25px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    24px 24px;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.dark .sketch-paper-bg {
+  background-image:
+    radial-gradient(ellipse 62% 45% at 14% 10%, rgba(214, 78, 122, 0.18), transparent 64%),
+    radial-gradient(ellipse 50% 40% at 88% 22%, rgba(217, 148, 56, 0.1), transparent 62%),
+    radial-gradient(ellipse 60% 48% at 78% 65%, rgba(196, 68, 114, 0.15), transparent 66%),
+    radial-gradient(ellipse 55% 44% at 16% 88%, rgba(180, 62, 108, 0.14), transparent 65%),
+    radial-gradient(var(--dot-grid) 1.15px, transparent 1.15px);
+}
+
+/* Fine paper fiber grain overlay */
+.paper-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark .paper-grain {
+  opacity: 0.055;
+  mix-blend-mode: screen;
+}
+
+/* Tactile Sketchbook Card */
+.sketch-card {
+  background: var(--paper-card);
+  border: 1.5px solid var(--paper-border);
+  box-shadow: 4px 4px 0px var(--paper-shadow);
+  backdrop-filter: blur(10px);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.3s ease;
+}
+
+.sketch-card-hover:hover {
+  transform: translate(-2px, -3px);
+  border-color: var(--paper-border-strong);
+  box-shadow: 6px 7px 0px var(--paper-shadow);
+}
+
+.sketch-card-dashed {
+  background: var(--paper-card);
+  border: 1.5px dashed var(--paper-border-strong);
+  box-shadow: 0 12px 32px -14px var(--paper-shadow);
+  backdrop-filter: blur(8px);
+}
+
+/* Washi tape accent */
+.washi-tape {
+  position: relative;
+}
+
+.washi-tape::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 84px;
+  height: 22px;
+  background: linear-gradient(90deg, rgba(244, 152, 180, 0.62), rgba(251, 198, 174, 0.54));
+  border-left: 2px dotted rgba(255, 255, 255, 0.6);
+  border-right: 2px dotted rgba(255, 255, 255, 0.6);
+  box-shadow: 0 2px 6px rgba(145, 52, 84, 0.14);
+  z-index: 15;
+  pointer-events: none;
+}
+
+.dark .washi-tape::before {
+  background: linear-gradient(90deg, rgba(244, 122, 156, 0.45), rgba(242, 190, 92, 0.34));
+}
+
+/* Organic living artwork aura (melts into pink sketchbook canvas instead of rigid photo frame) */
+.living-stage {
+  position: relative;
+  border-radius: 2.25rem;
+  background: radial-gradient(circle at 50% 45%, #fff9f4 0%, #fbf0ea 75%, #f7e3e9 100%);
+  border: 1.5px solid var(--paper-border-strong);
+  box-shadow:
+    0 24px 55px -20px rgba(186, 68, 108, 0.28),
+    6px 6px 0px var(--paper-shadow);
+}
+
+.dark .living-stage {
+  background: radial-gradient(circle at 50% 45%, #fff7f2 0%, #f5e6e0 76%, #e8cfd7 100%);
+  box-shadow:
+    0 24px 60px -16px rgba(244, 122, 156, 0.25),
+    6px 6px 0px rgba(244, 122, 156, 0.24);
+}
+
+/* GPU-accelerated living animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(12px, -18px, 0) scale(1.04); }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+
+@keyframes breatheSubtle {
+  0%, 100% { transform: scale(1) translateY(0px); }
+  50% { transform: scale(1.012) translateY(-2.5px); }
+}
+
+@keyframes pedalBob {
+  0%, 100% { transform: translate3d(0, 0px, 0) rotate(-0.5deg); }
+  25% { transform: translate3d(2px, -5px, 0) rotate(0.6deg); }
+  50% { transform: translate3d(0, -1px, 0) rotate(-0.3deg); }
+  75% { transform: translate3d(-2px, -5px, 0) rotate(0.5deg); }
+}
+
+@keyframes wheelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes roadDash {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 48; }
+}
+
+@keyframes steamRise {
+  0% { transform: translate3d(0, 6px, 0) scale(0.85); opacity: 0; }
+  30% { opacity: 0.72; }
+  70% { opacity: 0.45; }
+  100% { transform: translate3d(5px, -28px, 0) scale(1.18); opacity: 0; }
+}
+
+@keyframes bulbPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.48; }
+  50% { transform: scale(1.24); opacity: 0.92; }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes noteBounce {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); opacity: 0.75; }
+  50% { transform: translate3d(3px, -11px, 0) rotate(8deg); opacity: 1; }
+}
+
+@keyframes blinkNatural {
+  0%, 44%, 48%, 94%, 98%, 100% { opacity: 0; transform: scaleY(0.1); }
+  46%, 96% { opacity: 0.85; transform: scaleY(1); }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 0.75; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+.animate-float-slow { animation: floatSlow 14s ease-in-out infinite; }
+.animate-float-gentle { animation: floatGentle 4.2s ease-in-out infinite; }
+.animate-breathe { animation: breatheSubtle 5.2s ease-in-out infinite; }
+.animate-pedal-bob { animation: pedalBob 2.6s ease-in-out infinite; }
+.animate-wheel-spin { animation: wheelSpin 2.4s linear infinite; }
+.animate-wheel-spin-fast { animation: wheelSpin 0.85s linear infinite; }
+.animate-road-dash { animation: roadDash 1.2s linear infinite; }
+.animate-steam-1 { animation: steamRise 2.6s ease-out infinite; }
+.animate-steam-2 { animation: steamRise 2.6s ease-out 0.9s infinite; }
+.animate-steam-3 { animation: steamRise 2.6s ease-out 1.7s infinite; }
+.animate-bulb-pulse { animation: bulbPulse 2.4s ease-in-out infinite; }
+.animate-marquee { animation: marqueeScroll 30s linear infinite; }
+.animate-marquee:hover { animation-play-state: paused; }
+.animate-note-1 { animation: noteBounce 2.2s ease-in-out infinite; }
+.animate-note-2 { animation: noteBounce 2.5s ease-in-out 0.7s infinite; }
+.animate-blink { animation: blinkNatural 5.5s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulseRing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2.5px solid var(--accent-rose);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

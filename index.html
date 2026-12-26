@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Babitha Palla — Sales, Trade Marketing & GTM Strategy Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Babitha Palla — Sales & Marketing Professional at Monster Energy India specializing in Trade Marketing, GTM Strategy, Integrated Marketing, and FMCG Brand Growth across AP, TS & HCCB Region."
+    />
+    <meta name="theme-color" content="#FDF2F5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191015" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Babitha Palla — Sales & Trade Marketing Portfolio" />
+    <meta
+      property="og:description"
+      content="6+ years driving brand growth, GTM strategy & trade marketing across AP, TS & HCCB region."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Prevent flash of wrong theme before React mounts
+      (function () {
+        try {
+          var saved = localStorage.getItem('babitha-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-rose-300/60 selection:text-rose-950 dark:selection:bg-rose-500/40 dark:selection:text-rose-50">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
